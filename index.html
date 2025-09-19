@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا جني!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- تأثيرات الخلفية -->
+    <div id="floating-elements"></div>
+    
+    <!-- عنصر الصوت -->
+    <audio id="birthdaySong" src="song.mp3"></audio>
+    
+    <!-- الشاشة الرئيسية -->
+    <section class="main-screen" id="main-screen">
+        <div class="container">
+            <div class="cake">🎂</div>
+            <h1>عيد ميلاد سعيد يا <span class="highlight">جني</span>! 🎉</h1>
+            
+            <div class="birthday-message">
+                <p>كل سنة وإنتي أغلى هدية في حياتي يا جني</p>
+                <p>ربنا يخليكي ليا وما يحرمنيش من وجودك أبدًا</p>
+                <p>باقي على منتصف الليل حيث تبدأ الاحتفالات الحقيقية! ⏰</p>
+            </div>
+            
+            <div class="countdown">
+                <h2>العد التنازلي لبداية عيد ميلادك!</h2>
+                <div class="countdown-timer">
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">ساعات</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">دقائق</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">ثواني</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-player">
+                <button class="btn btn-music" onclick="playBirthdaySong()">
+                    <i class="fas fa-music"></i> تشغيل أغنية عيد الميلاد
+                </button>
+                <button class="btn btn-music" onclick="pauseBirthdaySong()">
+                    <i class="fas fa-pause"></i> إيقاف الأغنية
+                </button>
+            </div>
+            
+            <div class="candles">
+                <div class="candle"><div class="flame"></div>١</div>
+                <div class="candle"><div class="flame"></div>٢</div>
+                <div class="candle"><div class="flame"></div>٣</div>
+            </div>
+            
+            <div>
+                <button class="btn" onclick="showSection('love-letter')">
+                    <i class="fas fa-heart"></i>  بصي هنا  
+                </button>
+                <button class="btn" onclick="showSection('gallery')">
+                    <i class="fas fa-images"></i> دي واحدة معرفهاش  
+                </button>
+                <button class="btn" onclick="showSection('congrats-section')">
+                    <i class="fas fa-gift"></i>   وهنا
+                </button>
+                <button class="btn" onclick="showSection('wishes-section')">
+                    <i class="fas fa-star"></i> هنا كمان الله يصلحالك 
+                </button>
+                <button class="btn" onclick="createSnow()">
+                    <i class="fas fa-snowflake"></i> العبي هنا 
+                </button>
+                <button class="btn" onclick="createHearts()">
+                    <i class="fas fa-heart"></i> هنا كمان مش هنخسر  
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم رسالة الحب -->
+    <section class="hidden-section" id="love-letter">
+        <div class="container">
+            <h2>رسالة إلى <span class="highlight">جني</span> 💌</h2>
+            
+            <div class="love-letter">
+                <p>"كل سنة وإنتي طيبة يا جني، وكل سنة وإنتي أقرب حاجة لقلبي. إنتي مش بس صديقة، إنتي أخت وروح وونس مبيتبدلش، وجودك في حياتي فرق كتير وعلّمني يعني إيه الحب والجدعنة والضحكة اللي من القلب. أنا محظوظ بيكي، وبدعي ربنا يحققلك كل اللي نفسك فيه وتفضلي منورة حياتي زي ما إنتي."</p>
+                
+                <p class="signature">مع كل حبي،<br>الباشمهندس الرخم بيه باشا محمد </p>
+            </div>
+            
+            <div class="music-player">
+                <button class="btn btn-music" onclick="playBirthdaySong()">
+                    <i class="fas fa-music"></i> تشغيل الأغنية
+                </button>
+            </div>
+            
+            <button class="btn" onclick="showSection('main-screen')">
+                <i class="fas fa-arrow-left"></i> العودة للرئيسية
+            </button>
+            <button class="btn" onclick="showSection('gallery')">
+                معرض الذكريات <i class="fas fa-images"></i>
+            </button>
+        </div>
+    </section>
+    
+    <!-- معرض الصور -->
+    <section class="hidden-section" id="gallery">
+        <div class="container">
+            <h2>معرض ذكريات <span class="highlight">جني</span> 📸</h2>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="1.jpg" alt="لحظة جميلة">
+                    <div class="gallery-caption">أجمل لحظاتنا معًا</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="2.jpg" alt="لحظة جميلة">
+                    <div class="gallery-caption">  </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="3.jpg" alt="لحظة جميلة">
+                    <div class="gallery-caption"> </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="4.jpg" alt="لحظة جميلة">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="5.jpg" alt="لحظة جميلة">
+                    <div class="gallery-caption"></div>
+                </div>
+                <div class="gallery-item">
+                    <div style="background:linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); height:100%; display:flex; align-items:center; justify-content:center; font-size:5rem;">🎂</div>
+                    <div class="gallery-caption"> </div>
+                </div>
+            </div>
+            
+            <div class="music-player">
+                <button class="btn btn-music" onclick="playBirthdaySong()">
+                    <i class="fas fa-music"></i> تشغيل الأغنية
+                </button>
+            </div>
+            
+            <button class="btn" onclick="showSection('love-letter')">
+                <i class="fas fa-arrow-left"></i> العودة للرسالة
+            </button>
+            <button class="btn" onclick="showSection('main-screen')">
+                الرئيسية <i class="fas fa-home"></i>
+            </button>
+        </div>
+    </section>
+    
+    <!-- قسم التهنئة -->
+    <section class="hidden-section" id="congrats-section">
+        <div class="container">
+            <div class="congrats-section">
+                <h2>كل عام وأنتِ بخير يا <span class="highlight">جني</span>! 🎉🎂</h2>
+                
+                <img class="congrats-image" src="https://placehold.co/400x300/pink/white?text=جني+في+عيد+ميلادها" alt="جني في عيد ميلادها">
+                
+                <div class="congrats-message">
+                    <p>كل عام وأنتِ أغلى إنسانة وأجملها! 💖</p>
+                    <p>في عيد ميلادك، أتمنى لكِ سنة جديدة مليئة بالفرح والنجاح والضحكات.</p>
+                    <p>أنتِ تستحقين كل الخير في العالم، وكل يوم معكِ هو هدية كبيرة في حياتي.</p>
+                    <p>أحب رؤية ابتسامتكِ، أضحك عندما تضحكين، وأشعر بالسعادة عندما تكونين سعيدة.</p>
+                    <p>أتمنى لكِ عيد ميلاد سعيدًا، مليئًا بالحب والضحكات والذكريات الجميلة.</p>
+                    <p>🎁🎈🎂🎉🎊</p>
+                </div>
+                
+                <div class="music-player">
+                    <button class="btn btn-music" onclick="playBirthdaySong()">
+                        <i class="fas fa-music"></i> تشغيل الأغنية
+                    </button>
+                </div>
+                
+                <button class="btn" onclick="showSection('main-screen')">
+                    العودة إلى الصفحة الرئيسية <i class="fas fa-home"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم كلمات المعايدة -->
+    <section class="hidden-section" id="wishes-section">
+        <div class="container">
+            <h2>  مسا مسا <span class="highlight">جني</span> ✨</h2>
+            
+            <div class="wishes-container">
+                <div class="wish-card">
+                    <h3> من القلب</h3>
+                    <p>كل سنة وانتِ طيبة يا جني، وكل سنة وانتِ أقرب لقلبي. ربنا يخليكي لي ويديمك نور في حياتي.</p>
+                </div>
+                
+                <div class="wish-card">
+                    
+                    <p>في عيد ميلادك، أتمنى لك كل السعادة والهنا، وكل عام وانتِ أغلى انسانة في حياتي.</p>
+                </div>
+                
+                <div class="wish-card">
+                
+                    <p>جني يا أحلى اسم، كل سنة وانتِ بتضحكي وبتفرحي، وتبقى دايما كما أنتِ مصدر سعادتي.</p>
+                </div>
+                
+                <div class="wish-card">
+                    <h3>💫 أمنياتي لك</h3>
+                    <p>أتمنى لك عامًا جديدًا مليئًا بالنجاح، الصحة، الحب، والضحكات التي لا تنتهي.</p>
+                </div>
+            </div>
+            
+            <div class="music-player">
+                <button class="btn btn-music" onclick="playBirthdaySong()">
+                    <i class="fas fa-music"></i> تشغيل الأغنية
+                </button>
+            </div>
+            
+            <button class="btn" onclick="showSection('main-screen')">
+                العودة إلى الصفحة الرئيسية <i class="fas fa-home"></i>
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
